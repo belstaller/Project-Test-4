@@ -1,0 +1,39 @@
+{
+  "name": "full-workflow-test-2",
+  "version": "1.0.0",
+  "description": "A production-ready HTML, CSS, and JavaScript project",
+  "main": "index.js",
+  "scripts": {
+    "start": "npx serve src",
+    "dev": "npx live-server src",
+    "build": "npm run clean && npm run copy && npm run minify",
+    "clean": "rm -rf dist && mkdir dist",
+    "copy": "cp -r src/* dist/",
+    "minify": "npm run minify:css && npm run minify:js",
+    "minify:css": "npx clean-css-cli -o dist/css/styles.min.css dist/css/styles.css",
+    "minify:js": "npx terser dist/js/main.js -o dist/js/main.min.js",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "npx eslint src/js/**/*.js",
+    "lint:css": "npx stylelint src/css/**/*.css",
+    "format": "npx prettier --write \"src/**/*.{html,css,js}\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "html",
+    "css",
+    "javascript",
+    "vanilla-js"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "clean-css-cli": "^5.6.2",
+    "eslint": "^8.50.0",
+    "live-server": "^1.2.2",
+    "prettier": "^3.0.3",
+    "serve": "^14.2.1",
+    "stylelint": "^15.10.3",
+    "stylelint-config-standard": "^34.0.0",
+    "terser": "^5.19.4"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "indentation": 2,
+    "string-quotes": "single",
+    "color-hex-case": "lower",
+    "color-hex-length": "short",
+    "selector-class-pattern": null,
+    "custom-property-pattern": null,
+    "number-leading-zero": "always",
+    "declaration-block-trailing-semicolon": "always",
+    "no-descending-specificity": null
+  }
+}
